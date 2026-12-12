@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill 01 — Target (do not look until you've built yours)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --ink: #132033;
+    --ink-soft: #4a5a6e;
+    --muted: #6b7785;
+    --brand: #0e7c6b;
+    --brand-line: #cfe0dd;
+    --line: #e3e8ee;
+    --bg: #f5f8f8;
+    --accent: #e8a33d;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .banner {
+    background: #132033;
+    color: #fff;
+    font: 600 12px/1 -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: center;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 24px;
+  }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+
+  .lead {
+    margin: 0 0 36px;
+    max-width: 58ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 24px 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+
+  .card:hover { transform: translateY(-2px); border-color: var(--brand); }
+
+  .card--featured {
+    border-color: var(--brand);
+    box-shadow: 0 10px 30px rgba(14, 124, 107, .12);
+  }
+
+  .card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+  .card__note { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+
+  .card__price { margin: 0; font-size: 30px; font-weight: 700; color: var(--ink); }
+  .card__price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+
+  .card ul {
+    margin: 18px 0 22px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .card li::before {
+    content: "✓";
+    margin-right: 8px;
+    color: var(--brand);
+  }
+
+  .card__btn {
+    display: block;
+    margin-top: auto;
+    padding: 11px 18px;
+    border: 1px solid var(--brand-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--brand);
+    font: 600 14px/1.2 inherit;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .card--featured .card__btn {
+    border-color: transparent;
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .badge {
+    position: absolute;
+    top: -10px;
+    right: 18px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #4a2f00;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 759px) {
+    .wrap { padding: 40px 18px; }
+    h2 { font-size: 26px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">Target — compare only after you have built your own</div>
+
+<div class="wrap">
+  <p class="eyebrow">Pricing</p>
+  <h2>Plans that fit how you actually work</h2>
+  <p class="lead">
+    Every plan includes unlimited projects, revision rounds, and a dedicated
+    point of contact. Cancel or change tier at any time — there are no
+    long-term commitments.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <h3>Starter</h3>
+      <p class="card__note">For a single site or a first project.</p>
+      <p class="card__price">$29<span>/mo</span></p>
+      <ul>
+        <li>1 active project</li>
+        <li>2 revision rounds</li>
+        <li>Email support</li>
+      </ul>
+      <a class="card__btn" href="#">Choose Starter</a>
+    </article>
+
+    <article class="card card--featured">
+      <span class="badge">Popular</span>
+      <h3>Studio</h3>
+      <p class="card__note">For teams shipping every week.</p>
+      <p class="card__price">$79<span>/mo</span></p>
+      <ul>
+        <li>5 active projects</li>
+        <li>Unlimited revisions</li>
+        <li>Priority support</li>
+        <li>Shared component library</li>
+      </ul>
+      <a class="card__btn" href="#">Choose Studio</a>
+    </article>
+
+    <article class="card">
+      <h3>Agency</h3>
+      <p class="card__note">For client work at volume.</p>
+      <p class="card__price">$149<span>/mo</span></p>
+      <ul>
+        <li>Unlimited projects</li>
+        <li>Unlimited revisions</li>
+        <li>Dedicated manager</li>
+      </ul>
+      <a class="card__btn" href="#">Choose Agency</a>
+    </article>
+
+  </div>
+</div>
+
+</body>
+</html>
